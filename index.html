@@ -152,6 +152,17 @@
           dust: { name: "Torka av bladen försiktigt", days: 14, lastDone: null },
           check: { name: "Kolla rötternas färg i plastkrukan", days: 5, lastDone: null }
         }
+      },
+      {
+        id: "marbackapelargon",
+        name: "Mårbackapelargon",
+        img: "thumbs/marbackapelargon.jpg",
+        latin: "Pelargonium × hortorum",
+        tasks: {
+          water: { name: "Vattna (låt torka upp mellan vattningar)", days: 7, lastDone: null },
+          clean: { name: "Plocka bort vissna blad & blommor", days: 14, lastDone: null },
+          check: { name: "Kolla ljus, bindning & om den ska toppas", days: 30, lastDone: null }
+        }
       }
     ];
 
@@ -160,6 +171,13 @@
     localStorage.removeItem('plant_data');
 
     let plants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_PLANTS;
+
+    // Lägg till nya växter som saknas i sparad data (utan att nollställa historik)
+    DEFAULT_PLANTS.forEach(defaultPlant => {
+      if (!plants.some(p => p.id === defaultPlant.id)) {
+        plants.push(defaultPlant);
+      }
+    });
 
     // Sparad data kan sakna (eller ha en gammal) bildsökväg
     plants.forEach(plant => {
